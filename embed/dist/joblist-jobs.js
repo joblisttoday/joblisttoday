@@ -2407,12 +2407,12 @@ function li(e, t = {}) {
 }
 //#endregion
 //#region embed/src/JoblistJobs.svelte
-var ui = /* @__PURE__ */ Xn("<p class=\"svelte-uruhdc\"> </p>"), di = /* @__PURE__ */ Xn("<small class=\"svelte-uruhdc\"> </small>"), fi = /* @__PURE__ */ Xn("<li class=\"svelte-uruhdc\"><a target=\"_blank\" rel=\"noopener\" class=\"svelte-uruhdc\"> </a> <!></li>"), pi = /* @__PURE__ */ Xn("<p class=\"svelte-uruhdc\"> </p> <ul class=\"svelte-uruhdc\"></ul>", 1), mi = /* @__PURE__ */ Xn("<h2 class=\"svelte-uruhdc\"><a target=\"_blank\" rel=\"noopener\" class=\"svelte-uruhdc\"> </a></h2> <!> <footer class=\"svelte-uruhdc\"><a target=\"_blank\" rel=\"noopener\" class=\"svelte-uruhdc\"> </a></footer>", 1), hi = /* @__PURE__ */ Xn("<jl-embed><!></jl-embed>", 2), gi = {
+var ui = /* @__PURE__ */ Xn("<p class=\"svelte-uruhdc\"> </p>"), di = /* @__PURE__ */ Xn("<img alt=\"\" class=\"svelte-uruhdc\"/>"), fi = /* @__PURE__ */ Xn("<small class=\"svelte-uruhdc\"> </small>"), pi = /* @__PURE__ */ Xn("<li class=\"svelte-uruhdc\"><a target=\"_blank\" rel=\"noopener\" class=\"svelte-uruhdc\"> </a> <!></li>"), mi = /* @__PURE__ */ Xn("<p class=\"svelte-uruhdc\"> </p> <ul class=\"svelte-uruhdc\"></ul>", 1), hi = /* @__PURE__ */ Xn("<h2 class=\"svelte-uruhdc\"><a target=\"_blank\" rel=\"noopener\" class=\"svelte-uruhdc\"><!> <span class=\"svelte-uruhdc\"> </span></a></h2> <!> <footer class=\"svelte-uruhdc\"><a target=\"_blank\" rel=\"noopener\" class=\"svelte-uruhdc\"> </a></footer>", 1), gi = /* @__PURE__ */ Xn("<jl-embed><!></jl-embed>", 2), _i = {
 	hash: "svelte-uruhdc",
-	code: "\n	/* Its colors from the page's, unless set. */jl-embed.svelte-uruhdc {--color-fg: var(--joblist-fg, currentColor);--color-muted: var(--joblist-muted, rgb(128 128 128));--color-line: var(--joblist-line, rgb(128 128 128 / 0.3));display:block;font-family:var(--joblist-font, inherit);color:var(--color-fg);line-height:1.45;}h2.svelte-uruhdc {margin:0 0 0.25rem;font-size:1.15em;}a.svelte-uruhdc {color:inherit;}h2.svelte-uruhdc a:where(.svelte-uruhdc) {text-decoration:none;}ul.svelte-uruhdc {margin:0.5rem 0;padding:0;list-style:none;}li.svelte-uruhdc {display:grid;padding:0.5rem 0;border-bottom:1px solid var(--color-line);}li.svelte-uruhdc a:where(.svelte-uruhdc) {font-weight:600;text-decoration:none;}li.svelte-uruhdc a:where(.svelte-uruhdc):hover,\n	h2.svelte-uruhdc a:where(.svelte-uruhdc):hover {text-decoration:underline;}p.svelte-uruhdc,\n	small.svelte-uruhdc,\n	footer.svelte-uruhdc {margin:0;color:var(--color-muted);font-size:0.875rem;}"
+	code: "\n	/* Its colors from the page's, unless set. */jl-embed.svelte-uruhdc {--color-fg: var(--joblist-fg, currentColor);--color-muted: var(--joblist-muted, rgb(128 128 128));--color-line: var(--joblist-line, rgb(128 128 128 / 0.3));display:block;font-family:var(--joblist-font, inherit);color:var(--color-fg);line-height:1.45;}h2.svelte-uruhdc {margin:0 0 0.25rem;font-size:1.15em;}a.svelte-uruhdc {color:inherit;}\n	/* Its name, with its picture, as on its page on joblist. */h2.svelte-uruhdc a:where(.svelte-uruhdc) {display:inline-flex;align-items:center;gap:0.6em;text-decoration:none;}h2.svelte-uruhdc img:where(.svelte-uruhdc) {flex:none;width:2em;height:2em;border-radius:0.375rem;object-fit:cover;}ul.svelte-uruhdc {margin:0.5rem 0;padding:0;list-style:none;}li.svelte-uruhdc {display:grid;padding:0.5rem 0;border-bottom:1px solid var(--color-line);}li.svelte-uruhdc a:where(.svelte-uruhdc) {font-weight:600;text-decoration:none;}li.svelte-uruhdc a:where(.svelte-uruhdc):hover,\n	h2.svelte-uruhdc a:where(.svelte-uruhdc):hover span:where(.svelte-uruhdc) {text-decoration:underline;}p.svelte-uruhdc,\n	small.svelte-uruhdc,\n	footer.svelte-uruhdc {margin:0;color:var(--color-muted);font-size:0.875rem;}"
 };
-function _i(e, t) {
-	Ve(t, !0), br(e, gi);
+function vi(e, t) {
+	Ve(t, !0), br(e, _i);
 	let n = Nr(t, "organization", 3, ""), r = Nr(t, "lang", 3, ""), i = Nr(t, "limit", 3, 0), a = {
 		site: "https://joblist.today",
 		shown: 20,
@@ -2561,19 +2561,26 @@ function _i(e, t) {
 		e.remote && li(`job.remote.${e.remote}`),
 		e.employment && li(`job.employment.${e.employment}`)
 	].filter(Boolean).join(" · ");
-	var u = hi();
+	var u = gi();
 	Cr(u, 1, "svelte-uruhdc");
 	var d = Ut(u), f = (e) => {
 		var t = ui(), n = Gt(t, !0);
 		ln((e) => ir(n, e), [() => li("embed.error")]), Zn(e, t);
 	}, p = (e) => {
-		var t = mi(), r = Wt(t), i = Ut(r), u = Gt(i, !0);
-		Se(r);
-		var d = Kt(r, 2), f = (e) => {
-			var t = pi(), n = Wt(t), r = Gt(n, !0), i = Kt(n, 2);
+		var t = hi(), r = Wt(t), i = Ut(r), u = Ut(i), d = (e) => {
+			var t = di();
+			ln(() => Dr(t, "src", Q(o).avatar)), Zn(e, t);
+		};
+		ur(u, (e) => {
+			Q(o)?.avatar && e(d);
+		});
+		var f = Gt(Kt(u, 2), !0);
+		Se(i), Se(r);
+		var p = Kt(r, 2), m = (e) => {
+			var t = mi(), n = Wt(t), r = Gt(n, !0), i = Kt(n, 2);
 			mr(i, 21, () => Q(c), (e) => e.rkey, (e, t) => {
-				var n = fi(), r = Ut(n), i = Gt(r, !0), s = Kt(r, 2), c = (e) => {
-					var n = di(), r = Gt(n, !0);
+				var n = pi(), r = Ut(n), i = Gt(r, !0), s = Kt(r, 2), c = (e) => {
+					var n = fi(), r = Gt(n, !0);
 					ln((e) => ir(r, e), [() => l(Q(t))]), Zn(e, n);
 				}, u = /* @__PURE__ */ it(() => l(Q(t)));
 				ur(s, (e) => {
@@ -2583,13 +2590,13 @@ function _i(e, t) {
 				}, [() => Wr(Q(o).did, Q(t).rkey)]), Zn(e, n);
 			}), Se(i), ln((e) => ir(r, e), [() => Q(s).length ? li("embed.count", { count: Q(s).length }) : li("embed.none")]), Zn(e, t);
 		};
-		ur(d, (e) => {
-			Q(o) && e(f);
+		ur(p, (e) => {
+			Q(o) && e(m);
 		});
-		var p = Kt(d, 2), m = Ut(p), h = Gt(m, !0);
-		Se(p), ln((e, t) => {
-			Dr(i, "href", `${a.site ?? ""}/${n() ?? ""}`), ir(u, e), Dr(m, "href", `${a.site ?? ""}/${n() ?? ""}`), ir(h, t);
-		}, [() => li("embed.title", { name: Q(o)?.company?.name || n() }), () => li("embed.by")]), Zn(e, t);
+		var h = Kt(p, 2), g = Ut(h), _ = Gt(g, !0);
+		Se(h), ln((e) => {
+			Dr(i, "href", `${a.site ?? ""}/${n() ?? ""}`), ir(f, Q(o)?.company?.name || n()), Dr(g, "href", `${a.site ?? ""}/${n() ?? ""}`), ir(_, e);
+		}, [() => li("embed.by")]), Zn(e, t);
 	};
 	ur(d, (e) => {
 		Q(o) === null ? e(f) : e(p, -1);
@@ -2597,12 +2604,12 @@ function _i(e, t) {
 }
 //#endregion
 //#region embed/src/joblist-jobs.svelte.js
-var vi = [
+var yi = [
 	"organization",
 	"lang",
 	"limit"
-], yi = class extends HTMLElement {
-	static observedAttributes = vi;
+], bi = class extends HTMLElement {
+	static observedAttributes = yi;
 	#e = /* @__PURE__ */ P(It({}));
 	get props() {
 		return Q(this.#e);
@@ -2612,8 +2619,8 @@ var vi = [
 	}
 	connectedCallback() {
 		if (!this.shadowRoot) {
-			for (let e of vi) this.read(e);
-			ar(_i, {
+			for (let e of yi) this.read(e);
+			ar(vi, {
 				target: this.attachShadow({ mode: "open" }),
 				props: this.props
 			});
@@ -2627,5 +2634,5 @@ var vi = [
 		this.props[e] = t ?? "";
 	}
 };
-customElements.get("joblist-jobs") || customElements.define("joblist-jobs", yi);
+customElements.get("joblist-jobs") || customElements.define("joblist-jobs", bi);
 //#endregion

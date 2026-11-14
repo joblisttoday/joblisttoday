@@ -53,8 +53,8 @@
 						<rect x="30" y={94 + i * 17} width={[50, 40, 60][i]} height="4" rx="2" class="muted" />
 					</g>
 				{/each}
-				<path d="M128 88c18 0 22-34 44-38m-6-5 6 5-6 5" class="stroke draw" style="--d: 0.7s" />
-				<path d="M128 112c18 0 22 34 44 38m-7-3 7-3-4 6" class="stroke draw" style="--d: 0.9s" />
+				<path d="M128 88c18 0 22-34 44-38l-6-5 6 5-6 5" pathLength="1" class="stroke draw" style="--d: 0.7s" />
+				<path d="M128 112c18 0 22 34 44 38l-6-5 6 5-6 5" pathLength="1" class="stroke draw" style="--d: 0.9s" />
 				<g class="rise" style="--d: 1.1s">
 					<rect x="176" y="14" width="132" height="76" rx="8" class="card" />
 					<path d="M176 22a8 8 0 0 1 8-8h116a8 8 0 0 1 8 8v8H176Z" class="soft" />
@@ -84,8 +84,8 @@
 				<rect x="180" y="58" width="124" height="84" rx="10" class="panel" />
 				<circle cx="242" cy="88" r="14" class="fg" />
 				<text x="242" y="126">@example.org</text>
-				<path d="M144 92h30m-6-5 6 5-6 5" class="stroke draw" />
-				<path d="M176 108h-30m6-5-6 5 6 5" class="stroke draw" style="--d: 0.5s" />
+				<path d="M144 92h30l-6-5 6 5-6 5" pathLength="1" class="stroke draw" />
+				<path d="M176 108h-30l6-5-6 5 6 5" pathLength="1" class="stroke draw" style="--d: 0.5s" />
 				<g class="pop" style="--d: 1s">
 					<circle cx="300" cy="62" r="11" class="accent" />
 					<path d="m294.5 62 4 4 7-8" class="check" />
@@ -249,8 +249,9 @@
 	.pop {
 		animation-name: pop;
 	}
+	/* Drawn from start to end, whatever its length (pathLength="1"). */
 	.draw {
-		stroke-dasharray: 60;
+		stroke-dasharray: 1;
 		animation-name: draw;
 		animation-duration: 700ms;
 		animation-timing-function: ease-out;
@@ -275,7 +276,7 @@
 	}
 	@keyframes draw {
 		from {
-			stroke-dashoffset: 60;
+			stroke-dashoffset: 1;
 		}
 	}
 	@keyframes spin {

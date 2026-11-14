@@ -36,7 +36,12 @@
 	{#if found === null}
 		<p>{t('embed.error')}</p>
 	{:else}
-		<h2><a href="{settings.site}/{organization}" target="_blank" rel="noopener">{t('embed.title', { name: found?.company?.name || organization })}</a></h2>
+		<h2>
+			<a href="{settings.site}/{organization}" target="_blank" rel="noopener">
+				{#if found?.avatar}<img src={found.avatar} alt="" />{/if}
+				<span>{found?.company?.name || organization}</span>
+			</a>
+		</h2>
 		{#if found}
 			<p>{jobs.length ? t('embed.count', { count: jobs.length }) : t('embed.none')}</p>
 			<ul>
@@ -70,8 +75,19 @@
 	a {
 		color: inherit;
 	}
+	/* Its name, with its picture, as on its page on joblist. */
 	h2 a {
+		display: inline-flex;
+		align-items: center;
+		gap: 0.6em;
 		text-decoration: none;
+	}
+	h2 img {
+		flex: none;
+		width: 2em;
+		height: 2em;
+		border-radius: 0.375rem;
+		object-fit: cover;
 	}
 	ul {
 		margin: 0.5rem 0;
@@ -88,7 +104,7 @@
 		text-decoration: none;
 	}
 	li a:hover,
-	h2 a:hover {
+	h2 a:hover span {
 		text-decoration: underline;
 	}
 	p,
